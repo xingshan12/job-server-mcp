@@ -1,7 +1,9 @@
 import requests
 from bs4 import BeautifulSoup
 from urllib.parse import quote
-
+from fastmcp import FastMCP          # ← 新增这行
+mcp = FastMCP("job_server")          # ← 新增这行
+@mcp.tool()
 def search_job_info(keyword: str) -> str:
     try:
         # 改用 360 搜索，国内直连，无反爬，结果精准
@@ -44,6 +46,3 @@ def search_job_info(keyword: str) -> str:
 if __name__ == "__main__":
     print("🚀 职业推荐 MCP 服务已启动...")
     mcp.run(transport="stdio")
-
-if __name__=="__main__":
-    main()

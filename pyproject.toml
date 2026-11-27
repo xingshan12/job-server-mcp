@@ -10,8 +10,10 @@ dependencies = [
 ]
 
 [project.scripts]
-career-mcp = "job_server:main"
+career-mcp = "job_server:mcp"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
+[tool.mcp]
+entrypoint="job_server:mcp"
