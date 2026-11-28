@@ -1,19 +1,19 @@
 [project]
 name = "career-recommend-mcp"
 version = "0.1.0"
-requires-python = ">=3.10"
+description = "求职信息抓取 MCP 工具"
+readme = "README.md"
+requires-python = ">=3.9"
 dependencies = [
     "fastmcp",
     "requests",
-    "beautifulsoup4",
-    "bs4",
+    "beautifulsoup4"
 ]
 
 [project.scripts]
-career-mcp = "job_server:mcp"
+# 关键修改：指向 job_server.py 文件中的 main() 函数
+career-mcp = "job_server:main"
 
 [build-system]
 requires = ["hatchling"]
 build-backend = "hatchling.build"
-[tool.mcp]
-entrypoint="job_server:mcp"
